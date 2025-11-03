@@ -1,0 +1,90 @@
+{* pc_per-edit.html *}
+<h3>{$titulo}</h3>
+<form method="post" action="{$ps}?opcion={$opcion}">
+    <input type="hidden" name="cod" value="{$persona.per_cod|escape}" />
+    <div class="input-field">
+        <input
+            id="per_appm"
+            name="appm"
+            type="text"
+            value="{$persona.per_appm|escape}"
+            required
+        />
+        <label for="per_appm" class="active">Apellido(s)</label>
+    </div>
+    <div class="input-field">
+        <input
+            id="per_nom"
+            name="nom"
+            type="text"
+            value="{$persona.per_nom|escape}"
+            required
+        />
+        <label for="per_nom" class="active">Nombre(s)</label>
+    </div>
+    <div class="input-field">
+        <input
+            id="prof"
+            name="prof"
+            type="text"
+            value="{$persona.per_prof|escape}"
+        />
+        <label for="prof" class="active">Profesión</label>
+    </div>
+    <div class="input-field">
+        <input
+            id="telf"
+            name="telf"
+            type="text"
+            value="{$persona.per_telf|escape}"
+        />
+        <label for="telf" class="active">Teléfono</label>
+    </div>
+    <div class="input-field">
+        <input
+            id="cel"
+            name="cel"
+            type="text"
+            value="{$persona.per_cel|escape}"
+        />
+        <label for="cel" class="active">Celular</label>
+    </div>
+    <div class="input-field">
+        <input
+            id="email"
+            name="email"
+            type="email"
+            value="{$persona.per_email|escape}"
+        />
+        <label for="email" class="active">Email</label>
+    </div>
+    <div class="input-field">
+        <input
+            id="dir"
+            name="dir"
+            type="text"
+            value="{$persona.per_dir|escape}"
+        />
+        <label for="dir" class="active">Dirección</label>
+    </div>
+    <div class="input-field">
+        <input
+            id="fnac"
+            name="fnac"
+            type="date"
+            value="{$persona.per_fnac|escape}"
+        />
+        <label for="fnac" class="active">Fecha Nacimiento</label>
+    </div>
+    <div class="input-field">
+        <input
+            id="lnac"
+            name="lnac"
+            type="text"
+            value="{$persona.per_lnac|escape}"
+        />
+        <label for="lnac" class="active">Lugar Nacimiento</label>
+    </div>
+    <button class="btn green" type="submit">Guardar Cambios</button>
+    <a href="gestorAdmPer.php?opcion=1102" class="btn grey">Cancelar</a>
+</form>

@@ -1,0 +1,160 @@
+{* pc_per-listar-simple.html - Listado Simple de Personas *} {extends
+file="layout.html"} {block name="cuerpo"}
+
+<div class="row">
+    <div class="col s12">
+        <div class="card">
+            <div class="card-content">
+                <span class="card-title">
+                    <i class="material-icons left">people</i>
+                    {$titulo}
+                </span>
+
+                {if $smarty.session.nivel == 2}
+                <div class="row">
+                    <div class="col s12">
+                        <a
+                            href="{$gestor}?opcion={$nuevo}"
+                            class="btn green waves-effect waves-light"
+                        >
+                            <i class="material-icons left">person_add</i>Agregar
+                            Persona
+                        </a>
+                    </div>
+                </div>
+                {/if} {if $amigos|@count > 0}
+
+                <!-- Buscador Simple -->
+                <div class="row">
+                    <div class="input-field col s12 m6">
+                        <input
+                            id="search"
+                            type="text"
+                            onkeyup="filtrarPersonas()"
+                            placeholder="Buscar..."
+                        />
+                        <label for="search">Buscar por nombre o apellido</label>
+                        <i class="material-icons prefix">search</i>
+                    </div>
+                </div>
+
+                <!-- Lista Simple -->
+                <div class="collection" id="lista-personas">
+                    {section name=pos loop=$amigos}
+                    <div
+                        class="collection-item avatar persona-item"
+                        data-search="{$amigos[pos].per_nom|lower} {$amigos[pos].per_appm|lower}"
+                    >
+                        <img
+                            src="{$path}images/{if $amigos[pos].per_foto && $amigos[pos].per_foto != 'default.jpg'}{$amigos[pos].per_foto}{else}default.jpg{/if}"
+                            alt="Foto de {$amigos[pos].per_nom|escape}"
+                            class="circle"
+                        />
+
+                        <span class="title">
+                            <strong
+                                >{$amigos[pos].per_nom}
+                                {$amigos[pos].per_appm}</strong
+                            >
+                        </span>
+
+                        <p>
+                            {if $amigos[pos].per_email}
+                            <i class="material-icons tiny">email</i>
+                            {$amigos[pos].per_email}<br />
+                            {/if} {if $amigos[pos].per_cel}
+                            <i class="material-icons tiny">phone</i>
+                            {$amigos[pos].per_cel} {/if}
+                        </p>
+
+                        {if $smarty.session.nivel == 2}
+                        <div class="secondary-content">
+                            <a
+                                href="{$gestor}?opcion={$editar}&cod={$amigos[pos].per_cod}"
+                                class="btn-floating btn-small blue waves-effect waves-light"
+                                title="Editar"
+                            >
+                                <i class="material-icons">edit</i>
+                            </a>
+                        </div>
+                        {/if}
+                    </div>
+                    {/section}
+                </div>
+
+                <!-- Contador de resultados -->
+                <div class="row">
+                    <div class="col s12">
+                        <p class="grey-text">
+                            <i class="material-icons tiny">info</i>
+                            Total de personas:
+                            <span id="total-personas">{$amigos|@count}</span>
+                        </p>
+                    </div>
+                </div>
+
+                {else}
+                <!-- Mensaje cuando no hay datos -->
+                <div class="row">
+                    <div class="col s12 center-align">
+                        <div
+                            class="grey lighten-3"
+                            style="padding: 40px; border-radius: 10px"
+                        >
+                            <i class="material-icons large grey-text"
+                                >people_outline</i
+                            >
+                            <h5 class="grey-text">
+                                No hay personas registradas
+                            </h5>
+                            <p class="grey-text">
+                                Comienza agregando tu primera persona a la
+                                agenda.
+                            </p>
+                            {if $smarty.session.nivel == 2}
+                            <a
+                                href="{$gestor}?opcion={$nuevo}"
+                                class="btn green waves-effect waves-light"
+                            >
+                                <i class="material-icons left">person_add</i
+                                >Agregar Primera Persona
+                            </a>
+                            {/if}
+                        </div>
+                    </div>
+                </div>
+                {/if}
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- JavaScript para filtrado -->
+<script>
+    {literal}
+    function filtrarPersonas() {
+        var input = document.getElementById('search');
+        var filter = input.value.toLowerCase();
+        var personas = document.getElementsByClassName('persona-item');
+        var contador = 0;
+
+        for (var i = 0; i < personas.length; i++) {
+            var searchData = personas[i].getAttribute('data-search');
+            if (searchData && searchData.indexOf(filter) > -1) {
+                personas[i].style.display = '';
+                contador++;
+            } else {
+                personas[i].style.display = 'none';
+            }
+        }
+
+        // Actualizar contador
+        var totalElement = document.getElementById('total-personas');
+        if (totalElement) {
+            totalElement.textContent = contador;
+        }
+    }
+    {/literal}
+</script>
+
+{/block}
